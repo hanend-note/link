@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한끝시리즈</title>
+<meta name="description" content="한끝시리즈 도서 구매 링크 모음. 교육학, 전공체육, 2급 스포츠지도사 필기.">
+<meta name="theme-color" content="#c0dbf2">
+<meta name="apple-mobile-web-app-title" content="한끝시리즈">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@800&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1f2c5c;--sub:#54608a;--accent:#4a4fc4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#d9ebfa;color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1040px;margin:auto;padding-inline:20px}
+
+/* 상단: 책꽂이 */
+header{background:#c0dbf2;border-bottom:12px solid #8a5a3a}
+header .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-top:34px}
+.brand{display:flex;align-items:center;gap:14px;padding-bottom:20px}
+.brand img{width:64px;height:64px;flex:none}
+h1{margin:0;font:800 clamp(34px,5vw,54px)/1.1 "Gothic A1","Malgun Gothic",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.shelf{display:flex;align-items:flex-end;gap:5px}
+.shelf img{height:92px;width:auto;border-radius:2px;box-shadow:2px 0 5px #0004}
+.shelf img:last-child{transform:rotate(7deg);transform-origin:0 100%;margin-left:12px}
+
+/* 도서 카드: 모두 같은 크기 */
+main{padding-block:30px 56px}
+section+section{margin-top:30px;padding-top:28px;border-top:1px solid #a9c8e4}
+h2{margin:0 0 14px;font-size:20px;line-height:1.35}
+.list{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.card{display:flex;gap:16px;height:178px;padding:18px;background:#fff;border-radius:22px;box-shadow:0 4px 14px #4a6fa522;color:inherit;text-decoration:none;transition:box-shadow .15s}
+a.card:hover{box-shadow:0 0 0 2px var(--accent),0 6px 18px #4a6fa533}
+a.card:active{background:#f1f5ff}
+a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.cover{flex:none;width:76px;height:97px;display:flex;justify-content:center;align-items:flex-start}
+.cover img{width:auto;height:auto;max-width:100%;max-height:97px;border-radius:2px 5px 4px 2px;box-shadow:0 0 0 1px #0000001f,0 4px 9px #0003}
+.info{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.tag{font-size:13px;font-weight:700;color:var(--accent)}
+h3{margin:1px 0;font-size:19px;line-height:1.35}
+.info p{margin:0;font-size:15px;line-height:1.45}
+.info .desc{color:var(--sub);font-size:14px}
+.foot{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:auto}
+.price{font-size:18px;font-weight:700}
+.buy{padding:3px 14px;border-radius:99px;background:var(--accent);color:#fff;font-size:14px;font-weight:700}
+.off .buy{background:#e8edf5;color:var(--sub);font-weight:600}
+@media(max-width:800px){
+  .list{grid-template-columns:1fr}
+  header .wrap{flex-direction:column;align-items:flex-start;gap:0;padding-top:26px}
+  .brand{padding-bottom:18px}.brand img{width:54px;height:54px}
+  .shelf{gap:4px}.shelf img{height:68px}
+}
+@media(max-width:460px){
+  .card{height:212px;padding:16px;gap:14px}h3{font-size:18px}.info p{text-wrap:balance}
+  .shelf img{height:auto;width:calc((100vw - 84px)/6);max-width:56px}.shelf img:last-child{margin-left:8px}
+}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="img/icon-192.png" alt="" width="64" height="64"><h1>한끝시리즈</h1></div>
+    <div class="shelf" aria-hidden="true">
+      <img src="img/edu-note.png" alt=""><img src="img/sports-basic.png" alt=""><img src="img/edu-exam.png" alt=""><img src="img/pe-note.png" alt=""><img src="img/sports-note.png" alt=""><img src="img/pe-exam.png" alt="">
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>2급 생활스포츠지도사 자격증</h2>
+    <div class="list" id="sports"></div>
+  </section>
+  <section>
+    <h2>임용시험</h2>
+    <div class="list" id="teacher"></div>
+  </section>
+</main>
+<script>
+// 구매 링크는 여기에서만 바꾸면 됩니다.
+// 따옴표 안에 https:// 로 시작하는 주소를 붙여넣으세요.
+// 비워 두면 카드에 "링크 준비 중"으로 표시됩니다.
+const LINKS = {
+  "edu-note":     "", // 한끝노트 교육학
+  "pe-note":      "", // 한끝노트 전공체육
+  "edu-exam":     "", // 한끝 교육학 기출분석
+  "pe-exam":      "", // 한끝 전공체육 기출분석
+  "sports-basic": "", // 2급 스포츠지도사 한끝 기본서
+  "sports-note":  "", // 2급 스포츠지도사 한끝노트
+};
+</script>
+<script>
+{
+  const books = {
+    teacher: [
+      {id:"edu-note", size:[70,89], tag:"본책", title:"한끝노트 교육학", lead:"8과목 170주제 핵심 노트", desc:"주제별 QR 해설 연결 · 기출 빈도순", price:"15,000원"},
+      {id:"edu-exam", size:[70,86], tag:"기출", title:"한끝 교육학 기출분석", lead:"2014~2027 논술 16회 완전 분석", desc:"핵심답안 · 모범답안 · A4 136쪽", price:"15,000원"},
+      {id:"pe-note", size:[70,85], tag:"본책", title:"한끝노트 전공체육", lead:"2002~2027 기출 핵심 개념 노트", desc:"8과목 173개념 · 빈도순 · 헷갈림 주의", price:"15,000원"},
+      {id:"pe-exam", size:[70,85], tag:"기출", title:"한끝 전공체육 기출분석", lead:"2002~2027 기출 26개년 전 문항", price:"20,000원"},
+    ],
+    sports: [
+      {id:"sports-basic", size:[130,184], tag:"기본서", title:"한끝 기본서", lead:"2급 스포츠지도사 필기 7과목 이론서", desc:"PDF 전자책 · 537쪽", price:"19,000원"},
+      {id:"sports-note", size:[130,184], tag:"핵심노트", title:"한끝노트", lead:"7과목 핵심 215개 항목 한 권 정리", desc:"PDF 전자책 · 134쪽", price:"15,000원"},
+    ],
+  };
+  const card = b => {
+    const url = (LINKS[b.id] || "").trim();
+    const ok = /^https?:\/\//i.test(url);
+    const el = document.createElement(ok ? "a" : "div");
+    el.className = ok ? "card" : "card off";
+    if (ok) { el.href = url; el.target = "_blank"; el.rel = "noopener"; }
+    el.innerHTML = `<div class="cover"><img src="img/${b.id}.png" width="${b.size[0]}" height="${b.size[1]}" alt=""></div>
+      <div class="info">
+        <span class="tag">${b.tag}</span>
+        <h3>${b.title}</h3>
+        <p class="lead">${b.lead}</p>
+        ${b.desc ? `<p class="desc">${b.desc}</p>` : ""}
+        <div class="foot">${b.price ? `<span class="price">${b.price}</span>` : ""}<span class="buy">${ok ? "구매하기 ›" : "링크 준비 중"}</span></div>
+      </div>`;
+    return el;
+  };
+  for (const [id, list] of Object.entries(books)) document.getElementById(id).append(...list.map(card));
+}
+</script>
+</body>
+</html>
