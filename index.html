@@ -24,6 +24,8 @@ header .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap
 .brand{flex:none;display:flex;align-items:center;gap:clamp(4px,1.6vw,14px);padding-bottom:clamp(6px,1.6vw,16px)}
 .brand img{width:clamp(18px,8.6vw,64px);height:auto;flex:none}
 h1{margin:0;font:800 clamp(14px,6.6vw,52px)/1.1 "Gothic A1","Malgun Gothic",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.slogan{margin:clamp(2px,.7vw,7px) 0 0;font-size:clamp(6px,2.7vw,21px);font-weight:400;line-height:1.2;letter-spacing:-.03em;white-space:nowrap}
+.slogan b{font-weight:700;color:#1d4fd0}.slogan .end{color:#c9210f}
 .shelf{flex:none;display:flex;align-items:flex-end;gap:clamp(1px,.5vw,5px)}
 .shelf img{height:clamp(18px,8.4vw,92px);width:auto;border-radius:2px;box-shadow:2px 0 5px #0004}
 .shelf img:last-child{transform:rotate(7deg);transform-origin:0 100%;margin-left:clamp(3px,1vw,12px)}
@@ -33,13 +35,20 @@ main{padding-block:30px 56px}
 section+section{margin-top:30px;padding-top:28px;border-top:1px solid #a9c8e4}
 h2{margin:0 0 14px;font-size:20px;line-height:1.35}
 .list{display:grid;gap:14px;grid-template-columns:1fr 1fr}
-.card{display:flex;gap:16px;height:142px;padding:14px 18px;align-items:center;background:#fff;border-radius:22px;box-shadow:0 4px 14px #4a6fa522;color:inherit;text-decoration:none;transition:box-shadow .15s}
+.card{display:flex;height:142px;overflow:hidden;background:#fff;border-radius:22px;box-shadow:0 4px 14px #4a6fa522;color:inherit;text-decoration:none;transition:box-shadow .15s}
 a.card:hover{box-shadow:0 0 0 2px var(--accent),0 6px 18px #4a6fa533}
 a.card:active{background:#f1f5ff}
 a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.cover{flex:none;width:76px;height:97px;display:flex;justify-content:center;align-items:flex-start}
-.cover img{width:auto;height:auto;max-width:100%;max-height:97px;border-radius:2px 5px 4px 2px;box-shadow:0 0 0 1px #0000001f,0 4px 9px #0003}
-.info{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+/* 입체 책: 책 색 배경 위에 책등이 보이게 세운 표지 */
+.cover{position:relative;flex:none;width:128px;display:flex;justify-content:center;align-items:center;overflow:hidden;perspective:620px;background:radial-gradient(58% 62% at 50% 46%,var(--glow),#0000 100%),linear-gradient(150deg,var(--s1),var(--s2))}
+.cover::after{content:"";position:absolute;left:50%;bottom:9px;width:98px;height:12px;margin-left:-45px;border-radius:50%;background:#000a;filter:blur(6px)}
+.book{--w:74px;--h:105px;--d:15px;position:relative;z-index:1;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateY(30deg);transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.front{position:absolute;inset:0;transform:translateZ(calc(var(--d)/2));border-radius:1px 2px 2px 1px;overflow:hidden}
+.front img{display:block;width:100%;height:100%}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0004 0,#fff5 3%,#0002 6%,#0000 10%),linear-gradient(115deg,#fff0 38%,#ffffff38 48%,#fff0 60%)}
+.spine{position:absolute;top:0;left:calc(var(--d)/-2);width:var(--d);height:100%;transform:rotateY(-90deg);background:linear-gradient(90deg,#0005,#fff3 45%,#0002),var(--c);color:var(--t);display:flex;align-items:center;padding-top:9px;font:800 8.5px/1.1 "Gothic A1","Malgun Gothic",sans-serif;writing-mode:vertical-rl;white-space:nowrap}
+a.card:hover .book{transform:translateY(-3px) rotateY(14deg)}
+.info{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:10px 18px 10px 16px}
 .tag{font-size:13px;line-height:1.3;font-weight:700;color:var(--accent)}
 h3{margin:0;font-size:19px;line-height:1.3}
 .info p{margin:0;font-size:15px;line-height:1.45}
@@ -48,33 +57,35 @@ h3{margin:0;font-size:19px;line-height:1.3}
 .price{font-size:18px;font-weight:700}
 .buy{padding:2px 14px;border-radius:99px;background:var(--accent);color:#fff;font-size:14px;font-weight:700}
 .off .buy{background:#e8edf5;color:var(--sub);font-weight:600}
-/* 휴대폰·작은 태블릿: 두 칸 유지, 표지를 위로 올린 세로 카드 */
-@media(max-width:800px){
-  .card{flex-direction:column;align-items:stretch;height:auto;gap:10px;padding:16px 14px 14px;border-radius:18px}
-  .cover{width:100%;height:112px}.cover img{height:112px;max-height:none}
-  h3{font-size:clamp(13px,4.1vw,19px);letter-spacing:-.03em}
-  .info p{font-size:clamp(12px,3.5vw,15px);letter-spacing:-.03em}.info .desc{font-size:clamp(11.5px,3.2vw,14px)}
-  .info .lead,.info .desc{min-height:2.9em}
-  .foot{flex-direction:column;align-items:stretch;gap:6px;margin-top:auto;padding-top:6px}
-  .buy{padding:5px 8px;text-align:center}
+/* 휴대폰·태블릿: 두 칸 유지, 표지를 위로 올린 세로 카드 */
+@media(max-width:1020px){
+  .card{flex-direction:column;align-items:stretch;height:auto;border-radius:18px}
+  .cover{width:100%;height:114px}.cover::after{bottom:3px}.book{--w:69px;--h:98px;--d:14px}
+  .info{justify-content:flex-start;padding:8px 14px 11px}
+  .tag{font-size:12px;line-height:1.2}
+  h3{font-size:clamp(13px,4.1vw,19px);line-height:1.25;letter-spacing:-.03em}
+  .info p{font-size:clamp(11.5px,3.4vw,15px);line-height:1.35;letter-spacing:-.04em}.info .desc{font-size:clamp(11px,3.1vw,14px)}
+  .foot{flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:5px}
+  .price{font-size:clamp(14px,4vw,18px);line-height:1.3;letter-spacing:-.03em}
+  .buy{padding:3px clamp(6px,2vw,14px);font-size:clamp(11px,3vw,14px);letter-spacing:-.03em;white-space:nowrap}
 }
+@media(max-width:760px){.info .desc{min-height:2.7em}}
 @media(max-width:500px){
-  .wrap{padding-inline:14px}main{padding-block:22px 40px}.list{gap:10px}
-  .card{padding:14px 12px 12px}
+  .wrap{padding-inline:14px}main{padding-block:20px 36px}.list{gap:10px}
+  .info{padding:7px 11px 10px}
 }
-@media(max-width:359px){.card{min-height:350px}}
 @media(max-width:343px){
-  .wrap{padding-inline:10px}.list{gap:8px}.card{padding:12px 9px 10px}
+  .wrap{padding-inline:10px}.list{gap:8px}.info{padding:7px 8px 9px}
 }
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
+@media(prefers-reduced-motion:reduce){.card,.book{transition:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="brand"><img src="img/icon-192.png" alt="" width="64" height="64"><h1>한끝시리즈</h1></div>
+    <div class="brand"><img src="img/icon-192.png" alt="" width="64" height="64"><div><h1>한끝시리즈</h1><p class="slogan"><b>‘한’</b>권으로 <b class="end">‘끝’</b>내는 합격 노트</p></div></div>
     <div class="shelf" aria-hidden="true">
-      <img src="img/edu-note.png" alt=""><img src="img/sports-basic.png" alt=""><img src="img/edu-exam.png" alt=""><img src="img/pe-note.png" alt=""><img src="img/sports-note.png" alt=""><img src="img/pe-exam.png" alt="">
+      <img src="img/edu-note.jpg" alt=""><img src="img/sports-basic.jpg" alt=""><img src="img/edu-exam.jpg" alt=""><img src="img/pe-note.jpg" alt=""><img src="img/sports-note.jpg" alt=""><img src="img/pe-exam.jpg" alt="">
     </div>
   </div>
 </header>
@@ -84,7 +95,7 @@ h3{margin:0;font-size:19px;line-height:1.3}
     <div class="list" id="sports"></div>
   </section>
   <section>
-    <h2>임용시험</h2>
+    <h2>교원 임용시험(임용고시)</h2>
     <div class="list" id="teacher"></div>
   </section>
 </main>
@@ -103,16 +114,17 @@ const LINKS = {
 </script>
 <script>
 {
+  // look: 책등 색, 책등 글자색, 배경 밝은 색, 배경 어두운 색, 조명 색
   const books = {
     teacher: [
-      {id:"edu-note", size:[70,89], tag:"본책", title:"한끝노트 교육학", lead:"8과목 170주제 핵심 노트", desc:"PDF 전자책 · 218쪽 · 주제별 QR 해설 연결 · 기출 빈도순", price:"15,000원"},
-      {id:"edu-exam", size:[70,86], tag:"기출", title:"한끝 교육학 기출분석", lead:"2014~2027 논술 16회 완전 분석", desc:"PDF 전자책 · A4 136쪽 · 핵심답안 · 모범답안", price:"15,000원"},
-      {id:"pe-note", size:[70,85], tag:"본책", title:"한끝노트 전공체육", lead:"2002~2027 기출 핵심 개념 노트", desc:"PDF 전자책 · 126쪽 · 8과목 173개념 · 빈도순", price:"15,000원"},
-      {id:"pe-exam", size:[70,85], tag:"기출", title:"한끝 전공체육 기출분석", lead:"2002~2027 기출 26개년 전 문항", desc:"PDF 전자책 · 676쪽", price:"20,000원"},
+      {id:"edu-note", spine:"한끝 교육학", look:["#f4f4f2","#d92b1c","#c93424","#64120a","#ffb79dcc"], tag:"본책", title:"한끝노트 교육학", lead:"8과목 170주제 핵심 노트", desc:"PDF 전자책 · 218쪽 · 주제별 QR 해설 연결 · 기출 빈도순", price:"15,000원"},
+      {id:"edu-exam", spine:"교육학 기출분석", look:["#eadfc9","#2a211b","#8d6b45","#38230f","#ffdfa8cc"], tag:"기출", title:"한끝 교육학 기출분석", lead:"2014~2027 논술 16회 완전 분석", desc:"PDF 전자책 · A4 136쪽 · 핵심답안 · 모범답안", price:"15,000원"},
+      {id:"pe-note", spine:"한끝 전공체육", look:["#17382d","#fff","#2f8062","#0b2b20","#9ff0c8cc"], tag:"본책", title:"한끝노트 전공체육", lead:"2002~2027 기출 핵심 개념 노트", desc:"PDF 전자책 · 126쪽 · 8과목 173개념 · 빈도순", price:"15,000원"},
+      {id:"pe-exam", spine:"전공체육 기출분석", look:["#161618","#fff","#6b4b1c","#17110a","#ffcf70cc"], tag:"기출", title:"한끝 전공체육 기출분석", lead:"2002~2027 기출 26개년 전 문항", desc:"PDF 전자책 · 676쪽", price:"20,000원"},
     ],
     sports: [
-      {id:"sports-basic", size:[130,184], tag:"기본서", title:"한끝 기본서", lead:"2급 스포츠지도사 필기 7과목 이론서", desc:"PDF 전자책 · 537쪽", price:"19,000원"},
-      {id:"sports-note", size:[130,184], tag:"핵심노트", title:"한끝노트", lead:"7과목 핵심 215개 항목 한 권 정리", desc:"PDF 전자책 · 134쪽", price:"15,000원"},
+      {id:"sports-basic", spine:"한끝 기본서", look:["#a53b27","#ffe3b8","#6d1f12","#2f0b06","#f08a5fcc"], tag:"기본서", title:"한끝 기본서", lead:"2급 스포츠지도사 필기 7과목 이론서", desc:"PDF 전자책 · 537쪽", price:"19,000원"},
+      {id:"sports-note", spine:"한끝 노트", look:["#2a5682","#ffe3b8","#173f69","#071b31","#6db4f0cc"], tag:"핵심노트", title:"한끝노트", lead:"7과목 핵심 215개 항목 한 권 정리", desc:"PDF 전자책 · 134쪽", price:"15,000원"},
     ],
   };
   const card = b => {
@@ -120,8 +132,9 @@ const LINKS = {
     const ok = /^https?:\/\//i.test(url);
     const el = document.createElement(ok ? "a" : "div");
     el.className = ok ? "card" : "card off";
+    ["--c","--t","--s1","--s2","--glow"].forEach((k, i) => el.style.setProperty(k, b.look[i]));
     if (ok) { el.href = url; el.target = "_blank"; el.rel = "noopener"; }
-    el.innerHTML = `<div class="cover"><img src="img/${b.id}.png" width="${b.size[0]}" height="${b.size[1]}" alt=""></div>
+    el.innerHTML = `<div class="cover"><div class="book" aria-hidden="true"><div class="spine">${b.spine}</div><div class="front"><img src="img/${b.id}.jpg" alt=""></div></div></div>
       <div class="info">
         <span class="tag">${b.tag}</span>
         <h3>${b.title}</h3>
