@@ -55,12 +55,13 @@ h2{margin:0 0 14px;font-size:20px;line-height:1.35}
 .card:hover .book{transform:translateY(-3px) rotateY(16deg)}
 /* 무료 증정 도장: 책은 왼쪽, 웹앱 도장은 오른쪽 아래, 추가 혜택은 그 위에 작게. --x는 오른쪽에서 떨어진 거리 */
 .stamp{--x:max(3px,50% - 94px);grid-area:cover;place-self:end;z-index:1;display:grid;place-content:center;width:100px;height:62px;margin:0 var(--x) 4px 0;border-radius:50%;background:#e0141c;outline:1px dashed #fffc;outline-offset:-3.5px;box-shadow:0 0 0 1.5px #fff,0 3px 9px #000a;color:#fff;text-align:center;font-size:8px;line-height:1.35;letter-spacing:-.06em;white-space:nowrap;transform:rotate(-8deg);pointer-events:none}
-.stamp b{display:block;font-size:11px;line-height:1.2}.stamp .big{font-size:15px;line-height:1.1}
+.stamp b{display:block;font-size:11px;line-height:1.2}.stamp .big{font-size:15px;line-height:1.1}.stamp:not(.extra) span{font-weight:700}
 .stamp.extra{width:74px;height:46px;margin-bottom:67px;font-size:7.5px;line-height:1.25}.stamp.extra .big{font-size:11px;line-height:1.12}
 .info{grid-area:info;display:flex;flex-direction:column;justify-content:center;padding:8px 16px 0}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
 .tag{font-size:13px;line-height:1.3;font-weight:700;color:var(--accent);white-space:nowrap}
 .price{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.perk{margin-left:auto;color:#c9210f;font-size:10px;font-weight:700;line-height:1.3;letter-spacing:-.04em;white-space:nowrap}
 h3{margin:0;font-size:19px;line-height:1.25}
 .info p{margin:0;font-size:15px;line-height:1.3}
 .info .desc{color:var(--sub);font-size:14px}
@@ -98,7 +99,7 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .single .tag{position:absolute;top:9px;left:9px;z-index:2;padding:2px 8px;border-radius:99px;background:#fffffff0;color:var(--ink);font-size:11px;line-height:1.2}
   h3{font-size:clamp(13px,4.1vw,19px);line-height:1.25;letter-spacing:-.03em}
   .info p{font-size:clamp(11.5px,3.4vw,15px);line-height:1.28;letter-spacing:-.04em}.info .desc{margin-top:1px;font-size:clamp(11px,3.1vw,14px)}.info .more{margin-top:0;font-size:clamp(9px,2.85vw,14px);letter-spacing:-.06em;text-wrap:balance}
-  .top{justify-content:center;order:1;margin-top:auto;padding-top:1px}.price{font-size:clamp(16px,4.8vw,21px);line-height:1.25}
+  .perk{margin:0;font-size:clamp(7px,3vw - 3px,11px);letter-spacing:-.06em}.single .top{flex-direction:column;align-items:center;gap:0}.top{justify-content:center;order:1;margin-top:auto;padding-top:1px}.price{font-size:clamp(16px,4.8vw,21px);line-height:1.25}
 }
 @media(max-width:600px){
   .wrap{padding-inline:14px}main{padding-block:14px 36px}.list{gap:10px}
@@ -236,14 +237,14 @@ const LINKS = {
   // bg: 배경 밝은 색, 배경 어두운 색, 조명 색
   const books = {
     sports: [
-      {id:"sports-basic", bg:["#6d1f12","#2f0b06","#f08a5fcc"], tag:"기본서", title:"한끝 기본서", lead:"2급 스포츠지도사 필기 7과목 이론서", desc:"PDF 전자책 · 537쪽", more:"웹앱 해설 연결 · 기출 빈도순", price:"19,000원", extra:`<span>15,000원 상당</span><b class="big">한끝노트</b><b class="big">무료증정</b>`},
+      {id:"sports-basic", bg:["#6d1f12","#2f0b06","#f08a5fcc"], tag:"기본서", title:"한끝 기본서", lead:"2급 스포츠지도사 필기 7과목 이론서", desc:"PDF 전자책 · 537쪽", more:"웹앱 해설 연결 · 기출 빈도순", perk:"15,000원 상당 한끝노트 증정", price:"19,000원", extra:`<span>15,000원 상당</span><b class="big">한끝노트</b><b class="big">무료증정</b>`},
       {id:"sports-note", bg:["#173f69","#071b31","#6db4f0cc"], tag:"핵심노트", title:"한끝노트", lead:"7과목 핵심 215개 항목 한 권 정리", desc:"PDF 전자책 · 134쪽", more:"주제별 QR 해설 연결 · 기출 빈도순", price:"15,000원"},
     ],
     teacher: [
-      {id:"edu-note", bg:["#c93424","#64120a","#ffb79dcc"], tag:"본책", title:"한끝노트 교육학", lead:"8과목 170주제 핵심 노트", desc:"PDF 전자책 · 220쪽", more:"주제별 QR 해설 연결 · 기출 빈도순", price:"15,000원"},
-      {id:"edu-exam", bg:["#8d6b45","#38230f","#ffdfa8cc"], tag:"기출", title:"한끝 교육학 기출분석", lead:"2014~2027 논술 16회 완전 분석", desc:"PDF 전자책 · A4 150쪽", more:"핵심답안 · 모범답안", price:"15,000원", extra:`<span>모의고사 3회분</span><b class="big">무료제공</b>`},
-      {id:"pe-note", bg:["#2f8062","#0b2b20","#9ff0c8cc"], tag:"본책", title:"한끝노트 전공체육", lead:"2002~2027 기출 핵심 개념 노트", desc:"PDF 전자책 · 127쪽", more:"8과목 173개념 · 빈도순", price:"15,000원"},
-      {id:"pe-exam", bg:["#5a63dc","#1f2378","#c9d0ffdd"], tag:"기출", title:"한끝 전공체육 기출분석", lead:"2002~2027 기출 26개년 전 문항", desc:"PDF 전자책 · 678쪽", more:"핵심답안 · 모범답안 26개년 분석", price:"20,000원"},
+      {id:"edu-note", bg:["#c93424","#64120a","#ffb79dcc"], tag:"본책", title:"한끝노트 교육학", lead:"8과목 170주제 핵심 노트", desc:"PDF 전자책 · 220쪽", more:"주제별 QR 해설 연결 · 기출 빈도순", perk:"묶음 구매시 2,000원 할인", price:"15,000원"},
+      {id:"edu-exam", bg:["#8d6b45","#38230f","#ffdfa8cc"], tag:"기출", title:"한끝 교육학 기출분석", lead:"2014~2027 논술 16회 완전 분석", desc:"PDF 전자책 · A4 150쪽", more:"핵심답안 · 모범답안", perk:"묶음 구매시 2,000원 할인", price:"15,000원", extra:`<span>모의고사 3회분</span><b class="big">무료제공</b>`},
+      {id:"pe-note", bg:["#2f8062","#0b2b20","#9ff0c8cc"], tag:"본책", title:"한끝노트 전공체육", lead:"2002~2027 기출 핵심 개념 노트", desc:"PDF 전자책 · 127쪽", more:"8과목 173개념 · 빈도순", perk:"묶음 구매시 2,000원 할인", price:"15,000원"},
+      {id:"pe-exam", bg:["#5a63dc","#1f2378","#c9d0ffdd"], tag:"기출", title:"한끝 전공체육 기출분석", lead:"2002~2027 기출 26개년 전 문항", desc:"PDF 전자책 · 678쪽", more:"핵심답안 · 모범답안 26개년 분석", perk:"묶음 구매시 2,000원 할인", price:"20,000원"},
     ],
     sets: [
       {id:"set-edu", covers:["edu-note","edu-exam"], bg:["#b23a63","#4b1029","#ffc0d2cc"], tag:"2권 묶음", title:"교육학 핵심노트 + 기출분석", was:"30,000원", save:"2,000원 할인", price:"28,000원"},
@@ -270,7 +271,7 @@ const LINKS = {
     <div class="cover" aria-hidden="true" style="--s1:${b.bg[0]};--s2:${b.bg[1]};--glow:${b.bg[2]}">${(b.covers || [b.id]).map(book).join("")}</div>
     ${b.extra ? `<div class="stamp extra">${b.extra}</div>` : ""}${b.plain ? "" : `<div class="stamp"><b class="big">무료증정</b><span>언제 어디서든 학습 가능한</span><b>웹앱 입장코드</b></div>`}
     <div class="info">
-      <div class="top"><span class="tag">${b.tag}</span><span class="price">${b.price}</span></div>
+      <div class="top"><span class="tag">${b.tag}</span>${b.perk ? `<span class="perk">${b.perk}</span>` : ""}<span class="price">${b.price}</span></div>
       <h3>${b.title}</h3>
       ${b.lead ? `<p class="lead">${b.lead}</p>` : ""}
       ${b.desc ? `<p class="desc">${b.desc}</p>` : ""}${b.more ? `<p class="desc more">${b.more}</p>` : ""}
