@@ -15,6 +15,7 @@
 <style>
 :root{color-scheme:light;--ink:#1f2c5c;--sub:#54608a;--accent:#4a4fc4}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
 body{margin:0;background:#d9ebfa;color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:1040px;margin:auto;padding-inline:20px}
 
@@ -30,54 +31,83 @@ h1{margin:0;font:800 clamp(14px,6.6vw,52px)/1.1 "Gothic A1","Malgun Gothic",sans
 .shelf img{height:clamp(18px,8.4vw,92px);width:auto;border-radius:2px;box-shadow:2px 0 5px #0004}
 .shelf img:last-child{transform:rotate(7deg);transform-origin:0 100%;margin-left:clamp(3px,1vw,12px)}
 
-/* 도서 카드: 모두 같은 크기 */
-main{padding-block:30px 56px}
+/* 바로가기 */
+main{padding-block:18px 56px}
+nav{display:flex;gap:8px;margin-bottom:24px}
+nav a{flex:0 1 auto;padding:7px 16px;border-radius:99px;background:#fff;color:var(--ink);font-size:15px;font-weight:600;line-height:1.4;text-align:center;text-decoration:none;white-space:nowrap;box-shadow:0 2px 8px #4a6fa51f}
+nav a:hover{box-shadow:0 0 0 2px var(--accent)}
+nav a:last-child{background:var(--accent);color:#fff}
+
+/* 도서 카드 */
+section{scroll-margin-top:16px}
 section+section{margin-top:30px;padding-top:28px;border-top:1px solid #a9c8e4}
 h2{margin:0 0 14px;font-size:20px;line-height:1.35}
 .list{display:grid;gap:14px;grid-template-columns:1fr 1fr}
-.card{display:flex;height:142px;overflow:hidden;background:#fff;border-radius:22px;box-shadow:0 4px 14px #4a6fa522;color:inherit;text-decoration:none;transition:box-shadow .15s}
-a.card:hover{box-shadow:0 0 0 2px var(--accent),0 6px 18px #4a6fa533}
-a.card:active{background:#f1f5ff}
-a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card{display:grid;grid-template:"cover info" 1fr "cover buy" auto/128px 1fr;min-height:154px;overflow:hidden;background:#fff;border-radius:22px;box-shadow:0 4px 14px #4a6fa522}
 /* 입체 책: 책 색 배경 위에 책등이 보이게 세운 표지 */
-.cover{position:relative;flex:none;width:128px;display:flex;justify-content:center;align-items:center;overflow:hidden;perspective:620px;background:radial-gradient(58% 62% at 50% 46%,var(--glow),#0000 100%),linear-gradient(150deg,var(--s1),var(--s2))}
-.cover::after{content:"";position:absolute;left:50%;bottom:9px;width:98px;height:12px;margin-left:-45px;border-radius:50%;background:#000a;filter:blur(6px)}
-.book{--w:74px;--h:105px;--d:15px;position:relative;z-index:1;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateY(30deg);transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.cover{grid-area:cover;position:relative;display:flex;justify-content:center;align-items:center;gap:6px;overflow:hidden;perspective:620px;background:radial-gradient(58% 62% at 50% 46%,var(--glow),#0000 100%),linear-gradient(150deg,var(--s1),var(--s2))}
+.book{--w:74px;--h:105px;--d:15px;position:relative;flex:none;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateY(30deg);transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.book::before{content:"";position:absolute;left:-6px;right:-14px;bottom:-5px;height:11px;border-radius:50%;background:#000a;filter:blur(5px)}
 .front{position:absolute;inset:0;transform:translateZ(calc(var(--d)/2));border-radius:1px 2px 2px 1px;overflow:hidden}
 .front img{display:block;width:100%;height:100%}
 .front::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0004 0,#fff5 3%,#0002 6%,#0000 10%),linear-gradient(115deg,#fff0 38%,#ffffff38 48%,#fff0 60%)}
 .spine{position:absolute;top:0;left:calc(var(--d)/-2);width:var(--d);height:100%;transform:rotateY(-90deg);background:linear-gradient(90deg,#0005,#fff3 45%,#0002),var(--c);color:var(--t);display:flex;align-items:center;padding-top:9px;font:800 8.5px/1.1 "Gothic A1","Malgun Gothic",sans-serif;writing-mode:vertical-rl;white-space:nowrap}
-a.card:hover .book{transform:translateY(-3px) rotateY(14deg)}
-.info{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:10px 18px 10px 16px}
-.tag{font-size:13px;line-height:1.3;font-weight:700;color:var(--accent)}
+.card:hover .book{transform:translateY(-3px) rotateY(16deg)}
+.info{grid-area:info;display:flex;flex-direction:column;justify-content:center;padding:10px 16px 0}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.tag{font-size:13px;line-height:1.3;font-weight:700;color:var(--accent);white-space:nowrap}
+.price{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
 h3{margin:0;font-size:19px;line-height:1.3}
-.info p{margin:0;font-size:15px;line-height:1.45}
+.info p{margin:0;font-size:15px;line-height:1.4}
 .info .desc{color:var(--sub);font-size:14px}
-.foot{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:4px}
-.price{font-size:18px;font-weight:700}
-.buy{padding:2px 14px;border-radius:99px;background:var(--accent);color:#fff;font-size:14px;font-weight:700}
-.off .buy{background:#e8edf5;color:var(--sub);font-weight:600}
-/* 휴대폰·태블릿: 두 칸 유지, 표지를 위로 올린 세로 카드 */
+.save{color:#c9210f;font-weight:700;white-space:nowrap}
+
+/* 구매 버튼: 크몽, 네이버 */
+.buy{grid-area:buy;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:7px 16px 11px}
+/* 아이콘은 맨 왼쪽, 상점 이름은 작게 위, 구매하기는 크게 아래 */
+.btn{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px;min-height:44px;padding:4px 10px 5px;border-radius:11px;color:#fff;text-align:center;text-decoration:none;white-space:nowrap}
+.btn svg{width:22px;height:22px;border-radius:5px}
+.shop,.go{display:block}
+.shop{font-size:11px;font-weight:400;line-height:1.2}
+.go{font-size:16px;font-weight:700;line-height:1.2;letter-spacing:-.03em}
+.kmong{background:#212529}.naver{background:#07843f}
+a.btn:hover{filter:brightness(1.2)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn.wait{background:#e8edf5;color:var(--sub)}
+.btn.wait svg{filter:grayscale(1);opacity:.55}
+
+/* 묶음 카드 */
+.set{grid-template-columns:160px 1fr}.set .book{--w:62px;--h:88px;--d:13px}
+.set.wide{grid-column:1/-1}.set.wide{grid-template-columns:calc(50% - 7px) 1fr}.set.wide .cover{gap:16px}.set.wide .book{--w:74px;--h:105px;--d:15px}
+
+/* 휴대폰·태블릿: 두 칸, 큰 책을 위로 올리고 글은 가운데로 */
 @media(max-width:1020px){
-  .card{flex-direction:column;align-items:stretch;height:auto;border-radius:18px}
-  .cover{width:100%;height:114px}.cover::after{bottom:3px}.book{--w:69px;--h:98px;--d:14px}
-  .info{justify-content:flex-start;padding:8px 14px 11px}
-  .tag{font-size:12px;line-height:1.2}
+  .card,.set,.set.wide{position:relative;grid-template:"cover" 138px "info" 1fr "buy" auto/1fr;min-height:0;border-radius:18px}
+  .single .cover{padding-left:26px}
+  .book{--w:84px;--h:119px;--d:17px}.set .book{--w:64px;--h:91px;--d:13px}.set.wide .book{--w:84px;--h:119px;--d:17px}
+  .info{justify-content:flex-start;padding:9px 14px 0;text-align:center}.buy{padding:8px 14px 12px}
+  .single .lead,.set .tag{display:none}
+  .single .tag{position:absolute;top:9px;left:9px;z-index:2;padding:2px 8px;border-radius:99px;background:#fffffff0;color:var(--ink);font-size:11px;line-height:1.2}
   h3{font-size:clamp(13px,4.1vw,19px);line-height:1.25;letter-spacing:-.03em}
-  .info p{font-size:clamp(11.5px,3.4vw,15px);line-height:1.35;letter-spacing:-.04em}.info .desc{font-size:clamp(11px,3.1vw,14px)}
-  .foot{flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:5px}
-  .price{font-size:clamp(14px,4vw,18px);line-height:1.3;letter-spacing:-.03em}
-  .buy{padding:3px clamp(6px,2vw,14px);font-size:clamp(11px,3vw,14px);letter-spacing:-.03em;white-space:nowrap}
+  .info p{font-size:clamp(11.5px,3.4vw,15px);line-height:1.35;letter-spacing:-.04em}.info .desc{margin-top:2px;font-size:clamp(11px,3.1vw,14px)}.info .more{margin-top:0;font-size:clamp(9px,2.85vw,14px);letter-spacing:-.06em;text-wrap:balance}
+  .top{justify-content:center;order:1;margin-top:auto;padding-top:3px}.price{font-size:clamp(16px,4.8vw,21px)}
 }
-@media(max-width:760px){.info .desc{min-height:2.7em}}
-@media(max-width:500px){
-  .wrap{padding-inline:14px}main{padding-block:20px 36px}.list{gap:10px}
-  .info{padding:7px 11px 10px}
+@media(max-width:600px){
+  .wrap{padding-inline:14px}main{padding-block:14px 36px}.list{gap:10px}
+  nav{gap:6px;margin-bottom:18px}nav a{flex:1 1 auto;padding:6px 4px;font-size:clamp(11px,3.5vw,15px);letter-spacing:-.04em}
+  .set.wide .cover{gap:10px}.set.wide .book{--w:69px;--h:98px;--d:14px}
+  .info{padding:8px 10px 0}.buy{gap:5px;padding:7px 8px 9px}
+  .single .btn,.set:not(.wide) .btn{gap:3px;padding:4px 4px 5px 5px}
+  .single .btn svg,.set:not(.wide) .btn svg{width:clamp(13px,4.5vw,19px);height:clamp(13px,4.5vw,19px)}
+  .single .go,.set:not(.wide) .go{font-size:clamp(10px,3.35vw,15px);letter-spacing:-.06em}
+  .single .shop,.set:not(.wide) .shop{font-size:clamp(8.5px,2.7vw,11px)}
 }
-@media(max-width:343px){
-  .wrap{padding-inline:10px}.list{gap:8px}.info{padding:7px 8px 9px}
+@media(max-width:310px){.buy{grid-template-columns:1fr}}
+@media(max-width:350px){
+  .wrap{padding-inline:10px}.list{gap:8px}.info{padding-inline:8px}.buy{padding-inline:6px}
+  .set .book{--w:48px;--h:68px;--d:10px}.set.wide .cover{gap:6px}.set.wide .book{--w:56px;--h:79px;--d:11px}
 }
-@media(prefers-reduced-motion:reduce){.card,.book{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.book{transition:none}}
 </style>
 </head>
 <body>
@@ -90,61 +120,93 @@ h3{margin:0;font-size:19px;line-height:1.3}
   </div>
 </header>
 <main class="wrap">
-  <section>
+  <nav aria-label="바로가기"><a href="#s1">생활스포츠지도사</a><a href="#s2">임용시험</a><a href="#s3">임용 묶음판매</a></nav>
+  <section id="s1">
     <h2>2급 생활스포츠지도사 자격증</h2>
     <div class="list" id="sports"></div>
   </section>
-  <section>
+  <section id="s2">
     <h2>교원 임용시험(임용고시)</h2>
     <div class="list" id="teacher"></div>
+  </section>
+  <section id="s3">
+    <h2>임용 도서 묶음판매</h2>
+    <div class="list" id="sets"></div>
   </section>
 </main>
 <script>
 // 구매 링크는 여기에서만 바꾸면 됩니다.
 // 따옴표 안에 https:// 로 시작하는 주소를 붙여넣으세요.
-// 비워 두면 카드에 "링크 준비 중"으로 표시됩니다.
+// 비워 두면 그 버튼에 "준비 중"으로 표시됩니다.
 const LINKS = {
-  "edu-note":     "", // 한끝노트 교육학
-  "pe-note":      "", // 한끝노트 전공체육
-  "edu-exam":     "", // 한끝 교육학 기출분석
-  "pe-exam":      "", // 한끝 전공체육 기출분석
-  "sports-basic": "https://kmong.com/self-marketing/897920/bgWJL3uKYj", // 2급 스포츠지도사 한끝 기본서
-  "sports-note":  "https://kmong.com/self-marketing/888188/bEdxXsyfVc", // 2급 스포츠지도사 한끝노트
+  // 2급 스포츠지도사 한끝 기본서
+  "sports-basic": { kmong: "https://kmong.com/self-marketing/897920/bgWJL3uKYj", naver: "https://smartstore.naver.com/cold_luck/products/13984452554" },
+  // 2급 스포츠지도사 한끝노트
+  "sports-note":  { kmong: "https://kmong.com/self-marketing/888188/bEdxXsyfVc", naver: "https://smartstore.naver.com/cold_luck/products/13984557474" },
+  // 한끝노트 교육학
+  "edu-note":     { kmong: "", naver: "https://smartstore.naver.com/cold_luck/products/13984637672" },
+  // 한끝 교육학 기출분석
+  "edu-exam":     { kmong: "", naver: "https://smartstore.naver.com/cold_luck/products/13984647346" },
+  // 한끝노트 전공체육
+  "pe-note":      { kmong: "", naver: "https://smartstore.naver.com/cold_luck/products/13984666557" },
+  // 한끝 전공체육 기출분석
+  "pe-exam":      { kmong: "", naver: "https://smartstore.naver.com/cold_luck/products/13984678159" },
+  // 묶음: 교육학 핵심노트 + 기출분석
+  "set-edu":      { kmong: "", naver: "https://smartstore.naver.com/cold_luck/products/13984727823" },
+  // 묶음: 전공체육 핵심노트 + 기출분석
+  "set-pe":       { kmong: "", naver: "https://smartstore.naver.com/cold_luck/products/13984738114" },
+  // 묶음: 임용도서 전권
+  "set-all":      { kmong: "", naver: "https://smartstore.naver.com/cold_luck/products/13984748542" },
 };
 </script>
 <script>
 {
-  // look: 책등 색, 책등 글자색, 배경 밝은 색, 배경 어두운 색, 조명 색
+  // 책등: 글자, 바탕색, 글자색
+  const spines = {
+    "edu-note": ["한끝 교육학","#f4f4f2","#d92b1c"], "edu-exam": ["교육학 기출분석","#eadfc9","#2a211b"],
+    "pe-note": ["한끝 전공체육","#17382d","#fff"], "pe-exam": ["전공체육 기출분석","#161618","#fff"],
+    "sports-basic": ["한끝 기본서","#a53b27","#ffe3b8"], "sports-note": ["한끝 노트","#2a5682","#ffe3b8"],
+  };
+  // bg: 배경 밝은 색, 배경 어두운 색, 조명 색
   const books = {
-    teacher: [
-      {id:"edu-note", spine:"한끝 교육학", look:["#f4f4f2","#d92b1c","#c93424","#64120a","#ffb79dcc"], tag:"본책", title:"한끝노트 교육학", lead:"8과목 170주제 핵심 노트", desc:"PDF 전자책 · 218쪽 · 주제별 QR 해설 연결 · 기출 빈도순", price:"15,000원"},
-      {id:"edu-exam", spine:"교육학 기출분석", look:["#eadfc9","#2a211b","#8d6b45","#38230f","#ffdfa8cc"], tag:"기출", title:"한끝 교육학 기출분석", lead:"2014~2027 논술 16회 완전 분석", desc:"PDF 전자책 · A4 136쪽 · 핵심답안 · 모범답안", price:"15,000원"},
-      {id:"pe-note", spine:"한끝 전공체육", look:["#17382d","#fff","#2f8062","#0b2b20","#9ff0c8cc"], tag:"본책", title:"한끝노트 전공체육", lead:"2002~2027 기출 핵심 개념 노트", desc:"PDF 전자책 · 126쪽 · 8과목 173개념 · 빈도순", price:"15,000원"},
-      {id:"pe-exam", spine:"전공체육 기출분석", look:["#161618","#fff","#6b4b1c","#17110a","#ffcf70cc"], tag:"기출", title:"한끝 전공체육 기출분석", lead:"2002~2027 기출 26개년 전 문항", desc:"PDF 전자책 · 676쪽", price:"20,000원"},
-    ],
     sports: [
-      {id:"sports-basic", spine:"한끝 기본서", look:["#a53b27","#ffe3b8","#6d1f12","#2f0b06","#f08a5fcc"], tag:"기본서", title:"한끝 기본서", lead:"2급 스포츠지도사 필기 7과목 이론서", desc:"PDF 전자책 · 537쪽", price:"19,000원"},
-      {id:"sports-note", spine:"한끝 노트", look:["#2a5682","#ffe3b8","#173f69","#071b31","#6db4f0cc"], tag:"핵심노트", title:"한끝노트", lead:"7과목 핵심 215개 항목 한 권 정리", desc:"PDF 전자책 · 134쪽", price:"15,000원"},
+      {id:"sports-basic", bg:["#6d1f12","#2f0b06","#f08a5fcc"], tag:"기본서", title:"한끝 기본서", lead:"2급 스포츠지도사 필기 7과목 이론서", desc:"PDF 전자책 · 537쪽", more:"웹앱 해설 연결 · 기출 빈도순", price:"19,000원"},
+      {id:"sports-note", bg:["#173f69","#071b31","#6db4f0cc"], tag:"핵심노트", title:"한끝노트", lead:"7과목 핵심 215개 항목 한 권 정리", desc:"PDF 전자책 · 134쪽", more:"주제별 QR 해설 연결 · 기출 빈도순", price:"15,000원"},
+    ],
+    teacher: [
+      {id:"edu-note", bg:["#c93424","#64120a","#ffb79dcc"], tag:"본책", title:"한끝노트 교육학", lead:"8과목 170주제 핵심 노트", desc:"PDF 전자책 · 218쪽", more:"주제별 QR 해설 연결 · 기출 빈도순", price:"15,000원"},
+      {id:"edu-exam", bg:["#8d6b45","#38230f","#ffdfa8cc"], tag:"기출", title:"한끝 교육학 기출분석", lead:"2014~2027 논술 16회 완전 분석", desc:"PDF 전자책 · A4 136쪽", more:"핵심답안 · 모범답안", price:"15,000원"},
+      {id:"pe-note", bg:["#2f8062","#0b2b20","#9ff0c8cc"], tag:"본책", title:"한끝노트 전공체육", lead:"2002~2027 기출 핵심 개념 노트", desc:"PDF 전자책 · 126쪽", more:"8과목 173개념 · 빈도순", price:"15,000원"},
+      {id:"pe-exam", bg:["#5a63dc","#1f2378","#c9d0ffdd"], tag:"기출", title:"한끝 전공체육 기출분석", lead:"2002~2027 기출 26개년 전 문항", desc:"PDF 전자책 · 676쪽", more:"핵심답안 · 모범답안 26개년 분석", price:"20,000원"},
+    ],
+    sets: [
+      {id:"set-edu", covers:["edu-note","edu-exam"], bg:["#b23a63","#4b1029","#ffc0d2cc"], tag:"2권 묶음", title:"교육학 핵심노트 + 기출분석", was:"30,000원", save:"2,000원 할인", price:"28,000원"},
+      {id:"set-pe", covers:["pe-note","pe-exam"], bg:["#1c8b98","#08363f","#a9f0f5cc"], tag:"2권 묶음", title:"전공체육 핵심노트 + 기출분석", was:"35,000원", save:"2,000원 할인", price:"33,000원"},
+      {id:"set-all", wide:1, covers:["edu-note","edu-exam","pe-note","pe-exam"], bg:["#3f97dc","#123f7a","#d6eeffdd"], tag:"4권 묶음", title:"한끝시리즈 임용도서 전권", lead:"교육학 2권 + 전공체육 2권", was:"65,000원", save:"5,000원 할인", price:"60,000원"},
     ],
   };
-  const card = b => {
-    const url = (LINKS[b.id] || "").trim();
-    const ok = /^https?:\/\//i.test(url);
-    const el = document.createElement(ok ? "a" : "div");
-    el.className = ok ? "card" : "card off";
-    ["--c","--t","--s1","--s2","--glow"].forEach((k, i) => el.style.setProperty(k, b.look[i]));
-    if (ok) { el.href = url; el.target = "_blank"; el.rel = "noopener"; }
-    el.innerHTML = `<div class="cover"><div class="book" aria-hidden="true"><div class="spine">${b.spine}</div><div class="front"><img src="img/${b.id}.jpg" alt=""></div></div></div>
-      <div class="info">
-        <span class="tag">${b.tag}</span>
-        <h3>${b.title}</h3>
-        <p class="lead">${b.lead}</p>
-        ${b.desc ? `<p class="desc">${b.desc}</p>` : ""}
-        <div class="foot">${b.price ? `<span class="price">${b.price}</span>` : ""}<span class="buy">${ok ? "구매하기 ›" : "링크 준비 중"}</span></div>
-      </div>`;
-    return el;
+  const stores = [
+    ["kmong","크몽",`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#91fb76" d="M0 0h24v24H0z"/><path d="M7 4.35h3.4v7.15c2-.5 3.6-1.9 3.8-3.85h3.2c-.1 2.6-1.5 4.7-3.7 5.85L17.8 19H14l-3.6-4.3V19H7z"/></svg>`],
+    ["naver","네이버",`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#03c75a" d="M0 0h24v24H0z"/><path fill="#fff" d="M13.9 12.4 9.9 6.5H6.5v11h3.6v-5.9l4 5.9h3.4v-11h-3.6z"/></svg>`],
+  ];
+  const book = id => { const [text, c, t] = spines[id]; return `<div class="book" style="--c:${c};--t:${t}"><div class="spine">${text}</div><div class="front"><img src="img/${id}.jpg" alt=""></div></div>`; };
+  const button = (b, [key, name, icon]) => {
+    const url = (LINKS[b.id]?.[key] || "").trim();
+    return /^https?:\/\//i.test(url)
+      ? `<a class="btn ${key}" href="${url}" target="_blank" rel="noopener" aria-label="${b.title} ${name}에서 구매하기">${icon}<span><span class="shop">${name}</span><span class="go">구매하기</span></span></a>`
+      : `<div class="btn wait">${icon}<span><span class="shop">${name}</span><span class="go">준비 중</span></span></div>`;
   };
-  for (const [id, list] of Object.entries(books)) document.getElementById(id).append(...list.map(card));
+  const card = b => `<article class="card ${b.covers ? "set" : "single"} ${b.wide ? "wide" : ""}">
+    <div class="cover" aria-hidden="true" style="--s1:${b.bg[0]};--s2:${b.bg[1]};--glow:${b.bg[2]}">${(b.covers || [b.id]).map(book).join("")}</div>
+    <div class="info">
+      <div class="top"><span class="tag">${b.tag}</span><span class="price">${b.price}</span></div>
+      <h3>${b.title}</h3>
+      ${b.lead ? `<p class="lead">${b.lead}</p>` : ""}
+      ${b.desc ? `<p class="desc">${b.desc}</p><p class="desc more">${b.more}</p>` : ""}
+      ${b.was ? `<p class="desc">따로 사면 <s>${b.was}</s> <span class="save">${b.save}</span></p><p class="desc">PDF 전자책 ${b.covers.length}권</p>` : ""}
+    </div>
+    <div class="buy">${stores.map(s => button(b, s)).join("")}</div></article>`;
+  for (const [id, list] of Object.entries(books)) document.getElementById(id).innerHTML = list.map(card).join("");
 }
 </script>
 </body>
